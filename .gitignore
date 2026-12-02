@@ -1,0 +1,10 @@
+# ambientes / segredos
+.env
+*.env
+!.env.example
+
+# logs
+*.log
+
+# sistema
+.DS_Store
