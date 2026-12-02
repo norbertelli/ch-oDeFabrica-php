@@ -24,8 +24,9 @@ final class ProdutoController
         $params = [];
 
         if ($nome !== '') {
-            $sql .= ' AND (p.Nome LIKE :nome OR p.Descricao LIKE :nome)';
-            $params[':nome'] = "%{$nome}%";
+            $sql .= ' AND (p.Nome LIKE :nome1 OR p.Descricao LIKE :nome2)';
+            $params[':nome1'] = "%{$nome}%";
+            $params[':nome2'] = "%{$nome}%";
         }
         if ($precoMax !== null && $precoMax !== '') {
             $sql .= ' AND p.preco <= :preco_max';
@@ -62,7 +63,7 @@ final class ProdutoController
         );
         $stmt->execute([
             ':fornecedor' => $idFornecedor,
-            ':codigo'     => $codigo !== '' ? $codigo : null,
+            ':codigo'     => $codigo,
             ':nome'       => $nome,
             ':descricao'  => $descricao,
             ':estoque'    => $estoque,
@@ -112,7 +113,7 @@ final class ProdutoController
         );
         $stmt->execute([
             ':fornecedor' => $idFornecedor,
-            ':codigo'     => $codigo !== '' ? $codigo : null,
+            ':codigo'     => $codigo,
             ':nome'       => $nome,
             ':descricao'  => $descricao,
             ':estoque'    => $estoque,

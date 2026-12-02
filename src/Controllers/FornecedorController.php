@@ -39,12 +39,12 @@ final class FornecedorController
              VALUES (:documento, :nome, :telefone, :email, :endereco, :estado)'
         );
         $stmt->execute([
-            ':documento' => Response::pick($body, 'Documento'),
+            ':documento' => (string) (Response::pick($body, 'Documento') ?? ''),
             ':nome'      => (string) Response::pick($body, 'nome', ''),
             ':telefone'  => Response::pick($body, 'Telefone'),
-            ':email'     => Response::pick($body, 'email'),
+            ':email'     => (string) (Response::pick($body, 'email') ?? ''),
             ':endereco'  => Response::pick($body, 'Endereco'),
-            ':estado'    => Response::pick($body, 'Estado'),
+            ':estado'    => (string) (Response::pick($body, 'Estado') ?? ''),
         ]);
 
         Response::json([
@@ -72,12 +72,12 @@ final class FornecedorController
               WHERE Id = :id'
         );
         $stmt->execute([
-            ':documento' => Response::pick($body, 'Documento'),
+            ':documento' => (string) (Response::pick($body, 'Documento') ?? ''),
             ':nome'      => (string) Response::pick($body, 'nome', ''),
             ':telefone'  => Response::pick($body, 'Telefone'),
-            ':email'     => Response::pick($body, 'email'),
+            ':email'     => (string) (Response::pick($body, 'email') ?? ''),
             ':endereco'  => Response::pick($body, 'Endereco'),
-            ':estado'    => Response::pick($body, 'Estado'),
+            ':estado'    => (string) (Response::pick($body, 'Estado') ?? ''),
             ':id'        => $id,
         ]);
 

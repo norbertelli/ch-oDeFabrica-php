@@ -46,7 +46,7 @@ final class ClienteController
         $stmt->execute([
             ':documento' => Response::pick($body, 'Documento'),
             ':nome'      => (string) Response::pick($body, 'nome', ''),
-            ':telefone'  => Response::pick($body, 'Telefone'),
+            ':telefone'  => (string) (Response::pick($body, 'Telefone') ?? ''),
             ':email'     => Response::pick($body, 'email'),
             ':endereco'  => Response::pick($body, 'Endereco'),
             ':estado'    => Response::pick($body, 'Estado'),
@@ -79,7 +79,7 @@ final class ClienteController
         $stmt->execute([
             ':documento' => Response::pick($body, 'Documento'),
             ':nome'      => (string) Response::pick($body, 'nome', ''),
-            ':telefone'  => Response::pick($body, 'Telefone'),
+            ':telefone'  => (string) (Response::pick($body, 'Telefone') ?? ''),
             ':email'     => Response::pick($body, 'email'),
             ':endereco'  => Response::pick($body, 'Endereco'),
             ':estado'    => Response::pick($body, 'Estado'),
